@@ -1,0 +1,114 @@
+ANNOTATION GUIDELINES
+The Unsent Project | Version 1.0 | 7 December 2026
+
+1. Purpose and unit
+The outcome is whether the writer apologizes to the addressee in this message.
+Read the entire message. A message is the unit, even if it repeats an apology.
+Code any kind of relationship: romantic, friendship, family, or another bond.
+Do not infer the writer's sex, intentions, diagnosis, sincerity, or relationship
+history. Names, group, color, date and screening status are not coding criteria.
+
+2. Strict definition
+apology_strict = 1 requires BOTH:
+(a) An explicit apology or request for forgiveness by the writer to the addressee.
+    Examples of forms: I am sorry, I apologize, please forgive me.
+(b) The writer acknowledges an identifiable own past/current act, omission, or
+    inflicted interpersonal harm toward the addressee. It can be in another
+    sentence. Examples: leaving, lying, failing to visit, pushing someone away,
+    or hurting the person. Shared responsibility counts when it includes the
+    writer. An excuse or denial of intent does not cancel acknowledged harm.
+
+The exact incident need not be described in detail: I hurt you identifies
+interpersonal harm. Sorry for everything, what I did, or messing up does not
+identify the act or harm and is broad only. General self-descriptions, feelings,
+mental realizations and inability to be enough are also broad only.
+
+3. Broad definition
+apology_broad = 1 includes every strict apology, plus a direct interpersonal
+apology or forgiveness request whose offense is unspecified. It also includes
+an apologetic framing of perceived inadequacy or unwanted feelings, and a
+conditional apology about a possible past/current act. These are codebook
+conventions, not judgments that the writer actually did something wrong.
+
+Examples: I am sorry; forgive me; sorry for everything; sorry I was not enough;
+sorry I love you when addressed apologetically to an unreciprocating recipient;
+sorry if I did something wrong. These are strict=0, broad=1.
+
+Broad coding still requires an interpersonal apologetic use. Sorry that we
+are far apart or that it ended is not automatically an apology. When context
+does not distinguish personal apology from sadness about circumstances, leave
+broad empty and explain the competing readings. Do not infer culpability.
+
+4. Exclusions for both outcomes
+Regret alone: I regret leaving; I wish I had told you. Responsibility alone:
+it was my fault; I know I messed up. Neither is automatically an apology.
+Sympathy: sorry you hurt your ankle, with no role for the writer in the injury.
+Forgiving the recipient: I forgive you; I will never forgive you.
+Someone else's apology: you apologized; if you apologized I would come back.
+Negated, quoted or merely hypothetical apologies: I am not sorry; a future
+sorry if I ever do something wrong, with no past/current act being apologized for.
+Discourse softeners: sorry if this sounds selfish, when only softening the
+current complaint and not apologizing for an admitted wrong.
+Apologies to someone other than the addressee, unless a separate qualifying
+apology to the addressee appears elsewhere in the message.
+
+5. Practical boundaries
+Specific communicative omissions qualify for strict: sorry I never told you,
+never showed it, did not visit, or do not talk to you anymore. Mere mental states
+or feelings do not: sorry I realized too late or did not love you enough.
+Directed hostile treatment can qualify: sorry I was a jerk to you. A general
+self-insult without identifiable treatment, such as sorry I was terrible,
+is broad only. Borderline readings should be flagged for adjudication.
+An asserted past fight involving both people can count as own conduct. A
+conditional past act, sorry if I hurt you, is broad only because responsibility
+is conditional. A future-only hypothetical apology is excluded from both.
+Grief and survivor guilt require care. Inability to prevent someone's death
+does not establish a harmful act by the writer. Leave a genuinely unclear broad
+reading empty. Do not infer responsibility for a death from emotional language.
+
+6. Message-level decision and uncertainty
+Read who apologizes, to whom, for what, and whether the apology is negated,
+reported, conditional or projected into the future. Find the relevant context
+outside the matching phrase. If any clause clearly qualifies, code the message
+positive even if other clauses express regret, anger, or forgiveness.
+Use 0 when the definition is not met, 1 when it is met, and an EMPTY CELL when
+the text genuinely prevents a decision. Empty means unresolved, never zero.
+A strict positive always requires broad=1. If strict=0 and broad is genuinely
+unclear, retain strict=0 and leave broad empty. Describe the uncertainty.
+
+7. Original CSV fields
+message_id: immutable join key; never renumber or join by row position.
+message: retain the original text, including spelling and escaped line-break
+debris. Such debris is not part of the substantive apology.
+apology_strict and apology_broad: only 0, 1, or empty.
+review_note: brief evidence and reasoning, including uncertainty if present.
+Do not add columns to the five-column review sheets. Put rater provenance in
+raters_manifest.csv. Never enter notes, question marks, or NA inside label cells.
+
+8. Worked examples from the supplied packets
+M14964, A: "im sorry i hurt you so much" -> strict 1, broad 1.
+The writer apologizes for harm to the recipient.
+M06618, A: "im sorry about everything" -> strict 0, broad 1.
+The apology is explicit but the offense is unspecified.
+M18633, A: "One of my biggest regrets is not spending all the time I had left
+with you" -> strict 0, broad 0. This is regret without an apology.
+M09820, A: "I know you apologized" -> strict 0, broad 0 for the whole message.
+The recipient's apology is reported; the writer does not apologize.
+M02157, B: "im sorry you hurt your ankle" -> strict 0, broad 0.
+This is sympathy, with no writer responsibility stated.
+M10296, A: "Im sorry it had to end that way" -> strict 0, broad unresolved.
+The message does not establish whether this is an apology or event-related sorrow.
+These excerpts are teaching aids. Human reviewers should use the full original
+messages and can disagree with these provisional model readings.
+
+9. Independent review and adjudication
+Freeze this codebook before human coding and record any changes as a new version.
+If a rule changes, recheck all affected messages in both packages. Reviewers
+use separate blank copies and do not see each other's labels. For blind human
+coding, keep the model files, worked row examples, review key and audit metadata
+away from reviewers until their first-pass labels are frozen. Give reviewers
+the general rules and constructed examples if row-example exposure is a concern.
+Code disagreements before discussion to measure agreement. Then a human
+coordinator resolves differences with the full text and records a reason.
+Human review after seeing model suggestions is model-assisted; disclose that
+provenance. It cannot retrospectively become blind independent human coding.
